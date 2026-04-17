@@ -1,0 +1,45 @@
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: webgui
+      POSTGRES_USER: webgui
+      POSTGRES_PASSWORD: webgui
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U webgui"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  controller:
+    build: ./controller
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgres://webgui:webgui@db:5432/webgui
+      SECRET_KEY: change-me-in-production
+      DEBUG: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./controller:/app
+
+  worker:
+    build: ./worker
+    restart: unless-stopped
+    environment:
+      CONTROLLER_URL: http://controller:8000
+      POLL_INTERVAL: "5"
+    depends_on:
+      - controller
+    volumes:
+      - ./worker:/app
+
+volumes:
+  postgres_data:

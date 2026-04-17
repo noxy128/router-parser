@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Задачи — WebGUI Parser{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2 style="margin-bottom:16px">Список задач</h2>
+  {% if tasks %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>IP / Тип</th>
+        <th>Логин</th>
+        <th>Статус</th>
+        <th>Создана</th>
+        <th>Длительность</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for task in tasks %}
+      <tr>
+        <td>{{ task.pk }}</td>
+        <td>{{ task.router_ip }} <br><small style="color:#6b7280">{{ task.get_router_type_display }}</small></td>
+        <td>{{ task.router_login }}</td>
+        <td><span class="badge badge-{{ task.status }}">{{ task.get_status_display }}</span></td>
+        <td>{{ task.created_at|date:"d.m.Y H:i" }}</td>
+        <td>{% if task.duration %}{{ task.duration }} с{% else %}—{% endif %}</td>
+        <td><a href="{% url 'task_detail' task.pk %}">Подробнее →</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:#6b7280">Задач пока нет. <a href="{% url 'task_create' %}">Создать первую</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

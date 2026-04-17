@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Задача #{{ task.pk }} — WebGUI Parser{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+    <h2>Задача #{{ task.pk }}</h2>
+    <span class="badge badge-{{ task.status }}">{{ task.get_status_display }}</span>
+    {% if task.status == 'pending' or task.status == 'running' %}
+    <span style="font-size:0.8rem;color:#6b7280">(страница обновится автоматически)</span>
+    {% endif %}
+  </div>
+
+  <div class="detail-grid" style="margin-bottom:24px">
+    <div class="detail-item">
+      <label>IP роутера</label>
+      <p>{{ task.router_ip }}</p>
+    </div>
+    <div class="detail-item">
+      <label>Тип / Маршрут</label>
+      <p>{{ task.get_router_type_display }}</p>
+    </div>
+    <div class="detail-item">
+      <label>Логин</label>
+      <p>{{ task.router_login }}</p>
+    </div>
+    <div class="detail-item">
+      <label>Создана</label>
+      <p>{{ task.created_at|date:"d.m.Y H:i:s" }}</p>
+    </div>
+    <div class="detail-item">
+      <label>Обновлена</label>
+      <p>{{ task.updated_at|date:"d.m.Y H:i:s" }}</p>
+    </div>
+    {% if task.duration %}
+    <div class="detail-item">
+      <label>Длительность</label>
+      <p>{{ task.duration }} с</p>
+    </div>
+    {% endif %}
+  </div>
+
+  {% if task.status == 'error' and task.error_message %}
+  <div style="background:#fee2e2;border-radius:6px;padding:12px 16px;margin-bottom:20px">
+    <strong style="color:#991b1b">Ошибка:</strong>
+    <p style="color:#7f1d1d;margin-top:4px">{{ task.error_message }}</p>
+  </div>
+  {% endif %}
+
+  {% if result %}
+  <h3 style="margin-bottom:16px">Результат парсинга</h3>
+  <div class="detail-grid" style="margin-bottom:20px">
+    <div class="detail-item">
+      <label>SSID</label>
+      <p>{{ result.ssid|default:"—" }}</p>
+    </div>
+    <div class="detail-item">
+      <label>Пароль Wi-Fi</label>
+      <p>{{ result.wifi_password|default:"—" }}</p>
+    </div>
+    <div class="detail-item">
+      <label>Серийный номер (SN)</label>
+      <p>{{ result.serial_number|default:"—" }}</p>
+    </div>
+  </div>
+  <details>
+    <summary style="cursor:pointer;font-size:0.85rem;color:#6b7280">Сырой ответ JSON</summary>
+    <pre>{{ result.raw_response }}</pre>
+  </details>
+  {% endif %}
+</div>
+
+{% if task.status == 'pending' or task.status == 'running' %}
+<script>setTimeout(() => location.reload(), 4000);</script>
+{% endif %}
+{% endblock %}

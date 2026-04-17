@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}WebGUI Parser{% endblock %}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #f4f6f9; color: #222; }
+    header { background: #1a1a2e; color: #fff; padding: 14px 24px; display: flex; align-items: center; gap: 16px; }
+    header a { color: #a8d8ea; text-decoration: none; font-size: 0.9rem; }
+    header a:hover { text-decoration: underline; }
+    header h1 { font-size: 1.2rem; flex: 1; }
+    main { max-width: 960px; margin: 32px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); padding: 24px; margin-bottom: 24px; }
+    .btn { display: inline-block; padding: 8px 18px; border-radius: 6px; border: none; cursor: pointer; font-size: 0.9rem; text-decoration: none; }
+    .btn-primary { background: #1a1a2e; color: #fff; }
+    .btn-primary:hover { background: #2d2d5e; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+    th { background: #f9fafb; font-weight: 600; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; }
+    .badge-pending  { background: #fef3c7; color: #92400e; }
+    .badge-running  { background: #dbeafe; color: #1e40af; }
+    .badge-success  { background: #d1fae5; color: #065f46; }
+    .badge-error    { background: #fee2e2; color: #991b1b; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .field input { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.9rem; }
+    .field input:focus { outline: none; border-color: #1a1a2e; }
+    .errorlist { color: #991b1b; font-size: 0.82rem; margin-top: 4px; list-style: none; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .detail-item label { font-size: 0.78rem; color: #6b7280; text-transform: uppercase; letter-spacing: .05em; }
+    .detail-item p { font-size: 1rem; margin-top: 2px; font-weight: 500; word-break: break-all; }
+    pre { background: #f4f6f9; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>WebGUI Parser</h1>
+    <a href="{% url 'task_list' %}">Все задачи</a>
+    <a href="{% url 'task_create' %}" class="btn btn-primary">+ Новая задача</a>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
